@@ -108,7 +108,7 @@ const standards = [
       <div class="lg:hidden">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <img src="/images/home-figma/header-mark.svg" alt="" class="h-[44px] w-[56px] object-contain">
+            <img src="/images/brand/wb-logo-dark.png" alt="" class="h-[40px] w-auto object-contain">
             <p class="mt-1 break-keep text-[18px] font-semibold leading-[1.4] tracking-[-0.59px] text-[#111]">
               Beyond Marketing,<br>We Grow Together.
             </p>
@@ -149,12 +149,11 @@ const standards = [
             <p>감사합니다.</p>
           </div>
         </div>
-        <img
-          v-reveal
-          src="/images/company-figma/ceo-2x.png"
-          alt="월드베스트 마케팅 대표 임원빈"
-          class="mx-auto mt-10 h-auto w-full max-w-[360px] object-contain sm:max-w-[520px]"
-        >
+        <div v-reveal class="lux-grain relative mt-10 flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-[4px] bg-lux-black text-center">
+          <img src="/images/brand/wb-logo-light.png" alt="WORLDBEST MARKETING" class="w-[120px] object-contain">
+          <p class="mt-6 text-[11px] tracking-[0.32em] text-lux-ivory">WORLDBEST MARKETING</p>
+          <p class="mt-3 text-[12px] text-lux-stone">병의원에 필요한 모든 영역, 올인원 마케팅 실행사</p>
+        </div>
         <p class="mt-6 text-right text-[20px] leading-[1.4] tracking-[-0.6px] text-[#111]">
           <span class="font-semibold text-[#505050]">신뢰를 만드는 파트너,</span><br>
           <span class="font-semibold">월드베스트 마케팅 대표 임원빈 드림</span>
@@ -167,7 +166,7 @@ const standards = [
           style="transform: scale(calc(100cqw / 1920))"
         >
           <div class="absolute left-[154px] top-[69px]">
-            <img src="/images/home-figma/header-mark.svg" alt="" class="h-[53px] w-[68px] object-contain">
+            <img src="/images/brand/wb-logo-dark.png" alt="" class="h-[52px] w-auto object-contain">
             <p class="text-[23.6px] font-semibold leading-[1.4] tracking-[-0.59px] text-[#111]">
               Beyond Marketing,<br>We Grow Together.
             </p>
@@ -221,11 +220,14 @@ const standards = [
               <p>감사합니다.</p>
             </div>
           </div>
-          <img
-            src="/images/company-figma/ceo-2x.png"
-            alt="월드베스트 마케팅 대표 임원빈"
-            class="absolute left-[941px] top-[216px] h-[982px] w-[925px] object-cover object-center"
-          >
+          <div class="lux-grain absolute left-[941px] top-[216px] flex h-[982px] w-[925px] flex-col items-center justify-center overflow-hidden rounded-[4px] bg-lux-black text-center">
+            <div class="lux-lines absolute inset-0 opacity-60" />
+            <div class="lux-glow absolute left-1/2 top-1/2 size-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(194,168,120,0.18),transparent_60%)]" />
+            <img src="/images/brand/wb-logo-light.png" alt="WORLDBEST MARKETING" class="relative w-[200px] object-contain">
+            <p class="relative mt-10 text-[18px] tracking-[0.4em] text-lux-ivory">WORLDBEST MARKETING</p>
+            <span class="relative mt-8 h-14 w-px bg-gradient-to-b from-lux-gold/0 via-lux-gold/70 to-lux-gold/0" />
+            <p class="relative mt-8 text-[22px] tracking-[0.02em] text-lux-stone">병의원에 필요한 모든 영역, 올인원 마케팅 실행사</p>
+          </div>
           <p class="absolute left-[1044px] top-[1356px] w-[719px] text-right text-[24px] leading-[1.4] tracking-[-0.6px] text-[#111]">
             <span class="font-semibold text-[#505050]">신뢰를 만드는 파트너,</span><br>
             <span class="font-semibold">월드베스트 마케팅 대표 임원빈 드림</span>

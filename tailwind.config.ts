@@ -12,20 +12,31 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#ecfdf8',
-          100: '#d1faef',
-          500: '#14b8a6',
-          600: '#0d9488',
-          700: '#0f766e',
-          900: '#134e4a',
+          50: '#f7f4ee',
+          100: '#ede6d9',
+          500: '#b0915f',
+          600: '#9a7d4f',
+          700: '#7d6540',
+          900: '#2a2420',
         },
         wb: {
-          primary: '#09bea3',
-          dark: '#1f4541',
-          footer: '#1c1d1d',
-          mint: '#f0f7f6',
-          slate: '#767676',
+          primary: '#a88b5c',
+          dark: '#141414',
+          footer: '#0b0b0b',
+          mint: '#f5f1ea',
+          slate: '#7a756d',
           ink: '#111111',
+        },
+        lux: {
+          black: '#0b0b0b',
+          ink: '#141414',
+          char: '#1c1c1c',
+          ivory: '#f4efe4',
+          bone: '#ebe4d6',
+          paper: '#f8f6f1',
+          stone: '#8c867c',
+          gold: '#c2a878',
+          bronze: '#a88b5c',
         },
         ink: '#111827',
       },
@@ -35,6 +46,7 @@ export default {
       fontFamily: {
         sans: ['Pretendard', 'Manrope', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['Paperlogy', 'Pretendard', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
       keyframes: {
         marquee: {

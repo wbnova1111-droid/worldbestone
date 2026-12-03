@@ -7,20 +7,20 @@ defineProps<{
 </script>
 
 <template>
-  <footer id="home-footer" class="bg-[#1c1d1d] text-white">
+  <footer id="home-footer" class="border-t border-white/10 bg-lux-black text-lux-ivory">
     <div class="mx-auto max-w-[1920px] px-6 pb-28 pt-16 md:pb-16 lg:px-[221px] lg:py-[62px]">
       <div class="flex items-center gap-3">
-        <img :src="footer.logoSrc" alt="" class="h-9 w-[46px] object-contain">
+        <img :src="footer.logoSrc" alt="" class="h-10 w-auto object-contain">
         <div class="leading-normal">
-          <p class="text-[15px] tracking-[1.5px] text-wb-primary">{{ footer.brandName }}</p>
-          <p class="text-[10px] tracking-[1px] text-wb-primary">{{ footer.brandSub }}</p>
+          <p class="text-[13px] tracking-[0.32em] text-lux-ivory">{{ footer.brandName }}</p>
+          <p class="mt-1 text-[10px] tracking-[0.3em] text-lux-gold">{{ footer.brandSub }}</p>
         </div>
       </div>
-      <p class="mt-2 text-[20px] tracking-[-0.5px] text-[#ededed]">{{ footer.slogan }}</p>
-      <img src="/images/home-figma/footer/line.svg" alt="" class="mt-3 h-px w-full">
+      <p class="mt-8 font-serif text-[24px] italic tracking-[0.01em] text-lux-ivory/80 md:text-[30px]">{{ footer.slogan }}</p>
+      <span class="mt-8 block h-px w-full bg-white/10" />
 
       <div class="mt-10 flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
-        <div class="text-[14px] leading-5 text-[#99a1af]">
+        <div class="text-[13px] leading-[1.9] text-lux-stone">
           <p v-for="line in footer.companyLines" :key="line">{{ line }}</p>
         </div>
 
@@ -29,15 +29,15 @@ defineProps<{
           class="flex gap-16 lg:w-[429px] lg:justify-between"
         >
           <div v-if="footer.introLinks?.length">
-            <p class="text-[16px] font-semibold tracking-[-0.4px] text-[#ededed]">{{ footer.introTitle }}</p>
-            <div class="mt-5 flex flex-col gap-4 text-[16px] text-[#d5d5d5]">
+            <p class="text-[16px] font-semibold tracking-[-0.4px] text-lux-ivory">{{ footer.introTitle }}</p>
+            <div class="mt-5 flex flex-col gap-4 text-[16px] text-lux-ivory/60">
               <NuxtLink v-for="link in footer.introLinks" :key="link.label" :to="link.href">
                 {{ link.label }}
               </NuxtLink>
             </div>
           </div>
           <div v-if="footer.socialTitle">
-            <p class="text-[16px] font-semibold tracking-[-0.4px] text-[#ededed]">{{ footer.socialTitle }}</p>
+            <p class="text-[16px] font-semibold tracking-[-0.4px] text-lux-ivory">{{ footer.socialTitle }}</p>
             <div class="mt-4 flex items-center gap-4">
               <img src="/images/home-figma/footer/blog.svg" alt="블로그" class="size-11 object-contain">
               <img src="/images/home-figma/footer/instagram.svg" alt="인스타그램" class="h-[30px] w-[30px] object-contain">

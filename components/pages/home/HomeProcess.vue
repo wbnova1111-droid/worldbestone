@@ -11,29 +11,30 @@ const isActive = (index: number) => activeIndex.value === index;
 </script>
 
 <template>
-  <section class="bg-white py-16 lg:py-[120px]">
-    <div class="mx-auto flex max-w-[1920px] flex-col items-center gap-12 px-5">
+  <section class="lux-grain relative isolate bg-lux-black py-20 text-lux-ivory md:py-28 lg:py-36">
+    <div class="mx-auto flex max-w-[1440px] flex-col items-center gap-14 px-5 md:px-8 lg:gap-20 lg:px-12">
       <div v-reveal class="text-center">
-        <h2 class="break-keep text-[28px] font-bold tracking-[-1px] text-wb-ink md:text-[40px]">{{ section.title }}</h2>
-        <p class="mt-4 text-[16px] font-medium leading-[1.45] tracking-[-0.5px] text-wb-slate md:mt-5 md:text-[24px]">
+        <p class="lux-eyebrow text-lux-gold">Process</p>
+        <h2 class="mt-6 break-keep text-[28px] font-semibold tracking-[-0.03em] md:text-[46px]">{{ section.title }}</h2>
+        <p class="mt-4 break-keep text-[15px] leading-[1.9] text-lux-ivory/55 md:text-[17px]">
           {{ section.subtitle }}
         </p>
       </div>
 
-      <div class="hidden h-[562px] w-full max-w-[1819px] items-stretch justify-center gap-[34px] px-6 lg:flex">
+      <div class="hidden h-[520px] w-full items-stretch justify-center gap-4 lg:flex">
         <button
           v-for="(step, index) in section.steps"
           :key="`${step.number}-${index}`"
           type="button"
-          class="process-card relative min-h-0 min-w-0 overflow-hidden rounded-[10px] shadow-[0_0_20px_rgba(0,0,0,0.1)]"
+          class="process-card relative min-h-0 min-w-0 overflow-hidden rounded-[4px] ring-1 ring-white/10"
           :class="isActive(index) ? 'grow shrink basis-0' : 'grow-0 shrink-0 basis-[148px]'"
           @mouseenter="activeIndex = index"
           @focus="activeIndex = index"
         >
-          <img :src="step.imageSrc" alt="" class="absolute inset-0 size-full object-cover">
+          <img :src="step.imageSrc" alt="" class="absolute inset-0 size-full object-cover grayscale-[35%]">
           <div
             class="absolute inset-0 transition-opacity duration-500"
-            :class="isActive(index) ? 'opacity-100' : 'bg-black/50'"
+            :class="isActive(index) ? 'bg-gradient-to-t from-black/85 via-black/30 to-black/10' : 'bg-black/70'"
             :style="isActive(index)
               ? 'background-image: linear-gradient(180deg, rgba(0,0,0,0) 52.67%, rgba(0,0,0,0.3) 100%), linear-gradient(90deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4));'
               : undefined"
@@ -57,16 +58,16 @@ const isActive = (index: number) => activeIndex.value === index;
             :class="isActive(index) ? 'opacity-100 delay-150' : 'opacity-0'"
           >
             <div>
-              <span class="inline-flex h-[26px] items-center rounded-full border border-wb-primary px-5 text-[14px] text-white">
+              <span class="inline-flex h-[26px] items-center rounded-full border border-lux-gold/70 px-5 font-serif text-[15px] italic text-lux-gold">
                 {{ step.number }}
               </span>
-              <p class="mt-6 text-[24px] font-bold tracking-[-0.6px] text-white">{{ step.en }}</p>
-              <p class="text-[36px] font-bold tracking-[-0.9px] text-white">{{ step.ko }}</p>
+              <p class="mt-6 font-serif text-[30px] italic text-lux-ivory/80">{{ step.en }}</p>
+              <p class="text-[36px] font-semibold tracking-[-0.03em] text-white">{{ step.ko }}</p>
             </div>
             <div class="text-white">
-              <p class="text-[24px] font-bold tracking-[-0.6px]">{{ step.summary }}</p>
-              <hr class="my-3 border-white/40">
-              <p class="text-[16px] font-medium tracking-[-0.4px]">{{ step.detail }}</p>
+              <p class="text-[22px] font-semibold tracking-[-0.02em]">{{ step.summary }}</p>
+              <hr class="my-4 w-12 border-lux-gold/70">
+              <p class="text-[15px] leading-[1.7] text-white/70">{{ step.detail }}</p>
             </div>
           </div>
         </button>
@@ -77,21 +78,21 @@ const isActive = (index: number) => activeIndex.value === index;
           v-for="(step, index) in section.steps"
           :key="`${step.number}-m-${index}`"
           type="button"
-          class="relative overflow-hidden rounded-[18px] text-left shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-[min-height] duration-500 ease-out"
+          class="relative overflow-hidden rounded-[4px] text-left ring-1 ring-white/10 transition-[min-height] duration-500 ease-out"
           :class="isActive(index) ? 'min-h-[340px]' : 'min-h-[92px]'"
           @click="activeIndex = index"
         >
-          <img :src="step.imageSrc" alt="" class="absolute inset-0 size-full object-cover">
+          <img :src="step.imageSrc" alt="" class="absolute inset-0 size-full object-cover grayscale-[35%]">
           <div
             class="absolute inset-0 transition-opacity duration-500"
-            :class="isActive(index) ? 'opacity-100' : 'bg-black/55'"
+            :class="isActive(index) ? 'bg-gradient-to-t from-black/85 via-black/40 to-black/10' : 'bg-black/70'"
             :style="isActive(index)
               ? 'background-image: linear-gradient(180deg, rgba(0,0,0,0.12) 18%, rgba(0,0,0,0.62) 100%);'
               : undefined"
           />
           <div class="relative flex h-full min-h-[inherit] flex-col justify-between p-5 text-white">
             <div class="flex items-center justify-between gap-3">
-              <span class="inline-flex items-center rounded-full border border-wb-primary px-3 py-0.5 text-xs">{{ step.number }}</span>
+              <span class="inline-flex items-center rounded-full border border-lux-gold/70 px-3 py-0.5 font-serif text-xs italic text-lux-gold">{{ step.number }}</span>
               <span class="text-xs font-bold tracking-[-0.4px] text-white/80">{{ step.en }}</span>
             </div>
             <div>

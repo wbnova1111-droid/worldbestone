@@ -10,11 +10,13 @@ defineProps<{
   <div id="home-top" class="bg-white">
     <HomeNavbar :navbar="content.navbar" />
     <HomeHero :hero="content.hero" :marquee="content.marquee" />
-    <HomeAbout :cards="content.about" />
+    <HomeServices :section="content.services" />
+    <HomeAbout :intro="content.aboutIntro" :cards="content.about" :points="content.pain.points" />
+    <HomeAiSearch :section="content.aiSearch" />
     <HomeProcess :section="content.process" />
+    <HomeCtaBanner :section="content.ctaBanner" />
     <HomeFaq :section="content.faq" />
     <HomeContact :section="content.contact" />
-    <HomeCtaBanner :section="content.ctaBanner" />
     <HomeFooter :footer="content.footer" />
     <HomeFloatDock :items="content.floatDock.items" />
   </div>

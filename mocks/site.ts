@@ -4,7 +4,7 @@ const consultationUrl = 'https://open.kakao.com/o/sqLSGEoi';
 
 export const siteMock: SiteContent = {
   brandName: 'WORLD BEST',
-  logoSrc: '/images/logo.png',
+  logoSrc: '/images/brand/wb-logo-dark.png',
   logoAlt: 'WORLD BEST 마케팅 로고',
   consultationUrl,
   consultationCta: {

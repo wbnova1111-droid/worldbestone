@@ -34,7 +34,11 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           href: 'https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2407-2@1.0/Paperlogy-4Regular.css',
         },
-        { rel: 'icon', type: 'image/svg+xml', href: '/images/home-figma/header-mark.svg' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap',
+        },
+        { rel: 'icon', type: 'image/png', href: '/images/brand/wb-logo-dark.png' },
       ],
       meta: [
         { charset: 'utf-8' },
@@ -52,7 +56,7 @@ export default defineNuxtConfig({
         { name: 'author', content: '월드베스트 WORLD BEST' },
         { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         { name: 'referrer', content: 'origin' },
-        { name: 'theme-color', content: '#09bea3' },
+        { name: 'theme-color', content: '#0b0b0b' },
         { name: 'application-name', content: 'WORLD BEST 병원 마케팅 파트너' },
         { name: 'format-detection', content: 'telephone=no' },
         { property: 'og:type', content: 'website' },

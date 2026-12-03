@@ -13,28 +13,30 @@ const toggle = (index: number) => {
 </script>
 
 <template>
-  <section class="relative z-0 bg-white">
-    <div class="mx-auto flex max-w-[1920px] flex-col gap-10 px-5 py-16 lg:flex-row lg:justify-between lg:px-6 lg:gap-12 lg:py-[120px] lg:pl-[160px] lg:pr-[200px]">
-      <div v-reveal class="max-w-[428px]">
-        <h2 class="break-keep text-[28px] font-bold leading-[1.35] tracking-[-1px] text-black md:text-[40px]">
+  <section id="faq" class="relative z-0 bg-lux-paper text-lux-black">
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 py-20 md:px-8 md:py-28 lg:flex-row lg:justify-between lg:gap-20 lg:px-12 lg:py-36">
+      <div v-reveal class="shrink-0 lg:w-[340px]">
+        <p class="lux-eyebrow text-lux-bronze">FAQ</p>
+        <h2 class="mt-6 break-keep text-[28px] font-semibold leading-[1.35] tracking-[-0.03em] md:text-[44px]">
           <span class="block">{{ section.titleLines[0] }}</span>
           <span class="block">{{ section.titleLines[1] }}</span>
         </h2>
-        <p class="mt-2 max-w-[428px] text-[16px] font-medium tracking-[-0.5px] text-wb-slate md:text-[20px]">{{ section.prompt }}</p>
+        <p class="mt-4 break-keep text-[15px] leading-[1.9] text-lux-black/55 md:text-[17px]">{{ section.prompt }}</p>
         <a
           v-if="section.email"
           :href="`mailto:${section.email}`"
-          class="mt-2 block text-[18px] font-semibold tracking-[-0.45px] text-wb-ink"
+          class="mt-3 inline-block border-b border-lux-black/30 pb-1 font-serif text-[24px] tracking-[0.02em] transition-colors hover:border-lux-bronze hover:text-lux-bronze"
         >
           {{ section.email }}
         </a>
       </div>
 
-      <div class="flex w-full max-w-[940px] flex-col gap-6">
+      <div class="flex w-full max-w-[860px] flex-col border-t border-lux-black/15">
         <article
           v-for="(item, index) in section.items"
           :key="item.question"
-          class="rounded-2xl bg-white p-5 shadow-[10px_10px_15px_rgba(0,0,0,0.06)] sm:p-8"
+          class="border-b border-lux-black/15 py-6 transition-colors sm:py-8"
+          
         >
           <button
             type="button"
@@ -42,15 +44,18 @@ const toggle = (index: number) => {
             :aria-expanded="openIndex === index"
             @click="toggle(index)"
           >
-            <p class="flex-1 text-[16px] font-bold tracking-[-0.55px] text-wb-ink sm:text-[20px] md:text-[22px]">{{ item.question }}</p>
+            <span class="w-8 shrink-0 font-serif text-[17px] italic text-lux-bronze sm:text-[19px]">{{ String(index + 1).padStart(2, '0') }}</span>
+            <p class="flex-1 break-keep text-[16px] font-medium tracking-[-0.02em] sm:text-[19px]">{{ item.question }}</p>
             <span
-              v-if="openIndex === index"
-              class="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-wb-primary sm:size-[52px]"
+              class="flex size-9 shrink-0 items-center justify-center rounded-full transition-colors sm:size-10"
+              :class="openIndex === index ? 'bg-lux-black' : 'border border-lux-black/20'"
             >
-              <img src="/images/home-figma/faq/close.svg" alt="" class="size-6 object-contain brightness-0 invert sm:size-7">
-            </span>
-            <span v-else class="size-10 shrink-0 overflow-hidden rounded-lg sm:size-[52px]">
-              <img src="/images/home-figma/faq/plus.svg" alt="" class="size-full object-contain">
+              <img
+                :src="openIndex === index ? '/images/home-figma/faq/close.svg' : '/images/home-figma/faq/plus.svg'"
+                alt=""
+                class="size-5 object-contain"
+                :class="openIndex === index ? 'brightness-0 invert' : ''"
+              >
             </span>
           </button>
           <div
@@ -58,8 +63,8 @@ const toggle = (index: number) => {
             :class="openIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
           >
             <div class="min-h-0 overflow-hidden">
-              <div class="mt-4 rounded-xl bg-[#f7f7fb] p-5">
-                <p class="whitespace-pre-line text-[15px] font-medium leading-[1.55] tracking-[-0.35px] text-wb-slate md:text-[18px]">
+              <div class="pl-[52px] pt-5 sm:pl-[52px]">
+                <p class="whitespace-pre-line break-keep text-[14px] leading-[1.9] text-lux-black/60 md:text-[16px]">
                   {{ item.answer }}
                 </p>
               </div>

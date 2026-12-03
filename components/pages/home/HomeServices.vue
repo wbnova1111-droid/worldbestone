@@ -1,37 +1,54 @@
 <script setup lang="ts">
+import type { HomeContent } from '~/types/home';
+
 defineProps<{
-  section: Record<string, unknown>;
+  section: HomeContent['services'];
 }>();
 </script>
 
 <template>
-  <section id="services" class="bg-white">
-    <div class="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 py-16 md:gap-16 md:px-8 md:py-24 lg:px-[120px] lg:py-[100px]">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm font-extrabold tracking-[1.5px] text-wb-primary">{{ section.badge }}</p>
-        <h2 class="mt-4 font-display text-2xl font-extrabold text-wb-dark md:text-[38px]">
-          {{ section.title }}
-        </h2>
-        <p class="mt-4 text-base text-wb-slate">{{ section.description }}</p>
+  <section id="services" class="bg-lux-paper py-20 text-lux-black md:py-28 lg:py-36">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12">
+      <div v-reveal class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <div>
+          <p class="lux-eyebrow text-lux-bronze">{{ section.eyebrow }}</p>
+          <h2 class="mt-6 whitespace-pre-line break-keep text-[28px] font-semibold leading-[1.35] tracking-[-0.03em] md:text-[44px]">
+            {{ section.title }}
+          </h2>
+        </div>
+        <div class="flex flex-col gap-6 lg:items-end lg:text-right">
+          <p class="max-w-[440px] break-keep text-[15px] leading-[1.85] text-lux-black/55 md:text-[16px]">{{ section.description }}</p>
+          <NuxtLink
+            :to="section.moreHref"
+            class="group inline-flex items-center gap-3 self-start text-[14px] font-medium tracking-[0.06em] lg:self-auto"
+          >
+            <span class="border-b border-lux-black/30 pb-1 transition-colors group-hover:border-lux-bronze group-hover:text-lux-bronze">{{ section.moreLabel }}</span>
+            <span class="flex size-9 items-center justify-center rounded-full border border-lux-black/20 transition-all duration-500 group-hover:border-lux-black group-hover:bg-lux-black group-hover:text-lux-ivory">
+              <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </span>
+          </NuxtLink>
+        </div>
       </div>
 
-      <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="mt-14 grid border-l border-t border-lux-black/10 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
         <NuxtLink
-          v-for="item in section.items"
+          v-for="(item, index) in section.items"
           :key="item.title"
-          :to="item.href || '#'"
-          class="flex flex-col gap-5 rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-[0_4px_12px_rgba(31,69,65,0.03)] transition-shadow hover:shadow-md md:p-8"
+          v-reveal="(index % 3) * 90"
+          :to="section.moreHref"
+          class="lux-card group relative flex min-h-[200px] flex-col border-b border-r border-lux-black/10 p-6 hover:bg-lux-black hover:text-lux-ivory md:min-h-[300px] md:p-9"
         >
-          <div class="flex items-center justify-between">
-            <div class="flex size-14 items-center justify-center rounded-xl bg-wb-mint">
-              <img :src="item.iconSrc" alt="" class="size-7">
-            </div>
-            <span class="rounded-md bg-wb-mint px-2.5 py-1 text-xs font-bold text-wb-primary">{{ item.tag }}</span>
+          <div class="flex items-start justify-between">
+            <span class="font-serif text-[15px] italic text-lux-bronze transition-colors duration-500 group-hover:text-lux-gold">
+              {{ String(index + 1).padStart(2, '0') }}
+            </span>
+            <svg class="size-5 -translate-x-2 translate-y-2 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 14 14 6M7 6h7v7" /></svg>
           </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-wb-dark">{{ item.title }}</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-wb-slate">{{ item.description }}</p>
-          </div>
+          <h3 class="mt-auto pt-10 text-[20px] font-semibold tracking-[-0.02em] md:text-[24px]">{{ item.title }}</h3>
+          <p class="mt-3 break-keep text-[14px] leading-[1.75] text-lux-black/55 transition-colors duration-500 group-hover:text-lux-ivory/60 md:text-[15px]">{{ item.description }}</p>
+          <p class="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] tracking-[0.04em] text-lux-black/40 transition-colors duration-500 group-hover:text-lux-gold/80">
+            <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
+          </p>
         </NuxtLink>
       </div>
     </div>

@@ -89,7 +89,7 @@ export function useSiteSeo(page: {
     link: [{ rel: 'canonical', href: canonical }],
     meta: [
       { name: 'application-name', content: `${SITE.nameEn} ${SITE.tagline}` },
-      { name: 'theme-color', content: '#09bea3' },
+      { name: 'theme-color', content: '#0b0b0b' },
       { name: 'format-detection', content: 'telephone=no' },
     ],
     script: [

@@ -41,8 +41,8 @@ const goHome = async () => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 border-b border-white/40 bg-white/80 backdrop-blur-[12.5px]">
-    <div class="mx-auto flex h-[72px] max-w-[1920px] items-center justify-between px-4 py-3 md:px-8 lg:h-[108px] lg:px-[80px] lg:py-4 xl:px-[160px]">
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-lux-black/[0.96] text-lux-ivory backdrop-blur-xl">
+    <div class="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-5 md:px-8 lg:h-[88px] lg:px-12">
       <a
         href="/"
         class="flex min-w-0 items-center gap-3 lg:gap-4"
@@ -51,54 +51,52 @@ const goHome = async () => {
       >
         <img
           :src="navbar.logoSrc"
-          alt=""
-          class="h-9 w-[46px] shrink-0 object-contain object-left lg:h-[54px] lg:w-[69px]"
+          alt="WORLDBEST MARKETING"
+          class="h-8 w-auto shrink-0 object-contain lg:h-10"
         >
-        <span class="flex min-w-0 items-center gap-2">
-          <span class="shrink-0 font-display text-[15px] font-extrabold leading-none tracking-tight lg:text-[17.619px]">
-            <span class="text-wb-primary">W</span><span class="text-[12px] text-[#111] lg:text-[14.095px]">ORLD</span>
-            <span class="text-wb-primary">&nbsp;B</span><span class="text-[12px] text-[#111] lg:text-[14.095px]">EST</span>
-          </span>
-          <span class="hidden shrink-0 font-display text-[12px] font-medium leading-none text-[#111]/70 sm:inline">
-            {{ navbar.tagline }}
-          </span>
+        <span class="hidden h-6 w-px bg-white/15 sm:block" />
+        <span class="hidden flex-col leading-none sm:flex">
+          <span class="text-[11px] font-medium tracking-[0.32em] text-lux-ivory lg:text-[12px]">WORLDBEST MARKETING</span>
+          <span class="mt-1.5 text-[10.5px] tracking-[0.06em] text-lux-stone lg:text-[11px]">{{ navbar.tagline }}</span>
         </span>
       </a>
 
-      <div class="flex items-center gap-4 lg:gap-[84px]">
-        <nav class="hidden items-center gap-[60px] font-display text-[24px] font-normal text-black lg:flex">
+      <div class="flex items-center gap-4 lg:gap-12">
+        <nav class="hidden items-center gap-10 text-[15px] tracking-[0.02em] text-lux-ivory/75 lg:flex">
           <NuxtLink
             v-for="item in navbar.navItems"
             :key="item.label"
             :to="item.href"
-            class="px-2.5 py-2.5 leading-[56px] transition-opacity hover:opacity-70"
+            class="group relative py-2 transition-colors duration-300 hover:text-lux-ivory"
           >
             {{ item.label }}
+            <span class="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-lux-gold transition-transform duration-500 group-hover:scale-x-100" />
           </NuxtLink>
         </nav>
         <NuxtLink
           :to="ctaTo"
-          class="hidden rounded-[10px] bg-wb-primary px-10 py-1.5 font-display text-[24px] font-medium leading-[56px] text-white lg:inline-flex"
+          class="group hidden items-center gap-2.5 rounded-full border border-lux-gold/50 px-6 py-2.5 text-[14px] font-medium tracking-[0.04em] text-lux-ivory transition-colors duration-500 hover:border-lux-ivory hover:bg-lux-ivory hover:text-lux-black lg:inline-flex"
         >
           {{ navbar.ctaLabel }}
+          <svg class="size-3.5 transition-transform duration-500 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </NuxtLink>
         <button
           type="button"
-          class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#e5e8eb] lg:hidden"
+          class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 lg:hidden"
           :aria-label="isMenuOpen ? '메뉴 닫기' : '메뉴 열기'"
           :aria-expanded="isMenuOpen"
           @click="isMenuOpen = !isMenuOpen"
         >
           <span
-            class="absolute left-1/2 top-[12px] h-0.5 w-5 -translate-x-1/2 bg-black transition-transform duration-300"
+            class="absolute left-1/2 top-[12px] h-0.5 w-5 -translate-x-1/2 bg-lux-ivory transition-transform duration-300"
             :class="isMenuOpen ? 'translate-y-[7px] rotate-45' : ''"
           />
           <span
-            class="absolute left-1/2 top-[19px] h-0.5 w-5 -translate-x-1/2 bg-black transition-opacity duration-200"
+            class="absolute left-1/2 top-[19px] h-0.5 w-5 -translate-x-1/2 bg-lux-ivory transition-opacity duration-200"
             :class="isMenuOpen ? 'opacity-0' : 'opacity-100'"
           />
           <span
-            class="absolute left-1/2 top-[26px] h-0.5 w-5 -translate-x-1/2 bg-black transition-transform duration-300"
+            class="absolute left-1/2 top-[26px] h-0.5 w-5 -translate-x-1/2 bg-lux-ivory transition-transform duration-300"
             :class="isMenuOpen ? '-translate-y-[7px] -rotate-45' : ''"
           />
         </button>
@@ -106,7 +104,7 @@ const goHome = async () => {
     </div>
 
     <div
-      class="grid border-[#e5e8eb] bg-white transition-[grid-template-rows] duration-300 ease-out lg:hidden"
+      class="grid border-white/10 bg-lux-black transition-[grid-template-rows] duration-300 ease-out lg:hidden"
       :class="isMenuOpen ? 'grid-rows-[1fr] border-t' : 'grid-rows-[0fr]'"
     >
       <nav class="min-h-0 overflow-hidden">
@@ -115,14 +113,14 @@ const goHome = async () => {
             v-for="item in navbar.navItems"
             :key="item.label"
             :to="item.href"
-            class="py-2.5 text-[15px] font-semibold"
+            class="border-b border-white/[0.06] py-3.5 text-[15px] tracking-[0.02em] text-lux-ivory/85"
             @click="isMenuOpen = false"
           >
             {{ item.label }}
           </NuxtLink>
           <NuxtLink
             :to="ctaTo"
-            class="mt-1 inline-flex justify-center rounded-[10px] bg-wb-primary px-5 py-3 text-sm font-medium text-white"
+            class="mt-4 inline-flex justify-center rounded-full bg-lux-ivory px-5 py-3.5 text-sm font-medium tracking-[0.04em] text-lux-black"
             @click="isMenuOpen = false"
           >
             {{ navbar.ctaLabel }}

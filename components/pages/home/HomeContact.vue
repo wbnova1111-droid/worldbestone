@@ -18,8 +18,6 @@ const phone = ref('');
 const selectedServices = ref<string[]>([]);
 const source = ref('');
 const sourceOpen = ref(false);
-const logoVisible = ref(false);
-const logoRef = ref<HTMLElement | null>(null);
 const submitting = ref(false);
 const submitState = ref<'idle' | 'success' | 'error'>('idle');
 const errorMessage = ref('');
@@ -86,16 +84,6 @@ onMounted(() => {
   if (url.hash === '#contact') {
     requestAnimationFrame(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
-
-  if (!props.section.logoSrc || !logoRef.value) return;
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) logoVisible.value = true;
-    },
-    { threshold: 0.2 },
-  );
-  observer.observe(logoRef.value);
-  onUnmounted(() => observer.disconnect());
 });
 
 const onSubmit = (event: Event) => {
@@ -120,31 +108,45 @@ const onSubmit = (event: Event) => {
 </script>
 
 <template>
-  <section id="contact" class="relative z-50 isolate scroll-mt-[72px] bg-white pb-28 lg:scroll-mt-[108px] lg:pb-16">
-    <div class="relative mx-auto flex max-w-[1920px] flex-col gap-10 px-6 py-16 min-[1800px]:block min-[1800px]:min-h-[1111px] min-[1800px]:px-[160px] min-[1800px]:py-[150px] lg:flex-row lg:items-start lg:justify-between">
-      <div v-reveal class="max-w-[658px] min-[1800px]:absolute min-[1800px]:left-[160px] min-[1800px]:top-[150px] min-[1800px]:w-[658px]">
-        <h2 class="break-keep text-[28px] font-bold tracking-[-1px] text-black md:text-[40px]">{{ section.title }}</h2>
-        <p class="mt-2 whitespace-pre-line text-[16px] font-medium leading-[1.45] tracking-[-0.5px] text-wb-slate md:text-[24px]">
-          {{ section.description }}
-        </p>
-      </div>
+  <section id="contact" class="relative z-50 isolate scroll-mt-[68px] bg-lux-ink pb-28 text-lux-ivory lg:scroll-mt-[88px] lg:pb-8">
+    <div class="relative mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-24 lg:px-12 lg:py-36">
+      <div class="lg:sticky lg:top-[140px] lg:self-start">
+        <div v-reveal>
+          <p class="lux-eyebrow text-lux-gold">Contact</p>
+          <h2 class="mt-6 break-keep text-[28px] font-semibold tracking-[-0.03em] md:text-[46px]">{{ section.title }}</h2>
+          <p class="mt-4 whitespace-pre-line break-keep text-[15px] leading-[1.9] text-lux-ivory/55 md:text-[17px]">
+            {{ section.description }}
+          </p>
+        </div>
 
-      <div
-        v-if="section.logoSrc"
-        ref="logoRef"
-        class="pointer-events-none hidden overflow-hidden min-[1800px]:absolute min-[1800px]:left-[160px] min-[1800px]:top-[464px] min-[1800px]:block min-[1800px]:h-[556px] min-[1800px]:w-[710px]"
-      >
-        <img
-          :src="section.logoSrc"
-          alt=""
-          class="h-auto w-full origin-left object-contain object-left transition-[opacity,transform] duration-[1080ms] ease-out"
-          :class="logoVisible ? 'translate-x-0 opacity-100' : '-translate-x-[404px] opacity-0'"
-        >
+        <ul class="mt-12 flex flex-col border-t border-white/10">
+          <li class="flex items-center gap-5 border-b border-white/10 py-5">
+            <span class="w-8 border-b border-lux-gold/60 pb-0.5 text-center font-serif text-[18px] text-lux-gold">T</span>
+            <div>
+              <p class="text-[12px] tracking-[0.06em] text-lux-stone">전화 상담</p>
+              <a href="tel:010-4492-3816" class="mt-0.5 block text-[17px] tracking-[0.01em] text-lux-ivory transition-colors hover:text-lux-gold">010-4492-3816</a>
+            </div>
+          </li>
+          <li class="flex items-center gap-5 border-b border-white/10 py-5">
+            <span class="w-8 border-b border-lux-gold/60 pb-0.5 text-center font-serif text-[18px] text-lux-gold">K</span>
+            <div>
+              <p class="text-[12px] tracking-[0.06em] text-lux-stone">카카오톡 1:1 문의</p>
+              <a href="https://open.kakao.com/o/sqLSGEoi" target="_blank" rel="noopener noreferrer" class="mt-0.5 block text-[17px] tracking-[0.01em] text-lux-ivory transition-colors hover:text-lux-gold">오픈채팅 바로가기</a>
+            </div>
+          </li>
+          <li class="flex items-center gap-5 border-b border-white/10 py-5">
+            <span class="w-8 border-b border-lux-gold/60 pb-0.5 text-center font-serif text-[18px] text-lux-gold">E</span>
+            <div>
+              <p class="text-[12px] tracking-[0.06em] text-lux-stone">이메일</p>
+              <a :href="`mailto:${INQUIRY_EMAIL}`" class="mt-0.5 block text-[17px] tracking-[0.01em] text-lux-ivory transition-colors hover:text-lux-gold">{{ INQUIRY_EMAIL }}</a>
+            </div>
+          </li>
+        </ul>
       </div>
 
       <form
         ref="formRef"
-        class="relative z-50 w-full max-w-[757px] pointer-events-auto rounded-[24px] border border-[#e5e8eb] bg-white p-5 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] sm:p-7 min-[1800px]:absolute min-[1800px]:left-[1000px] min-[1800px]:top-[282px] min-[1800px]:mt-0 min-[1800px]:px-px min-[1800px]:py-[39px]"
+        class="relative z-50 w-full rounded-[4px] bg-lux-paper p-6 text-lux-black shadow-[0_40px_100px_-30px_rgba(0,0,0,0.6)] sm:p-10"
         :action="`https://formsubmit.co/${INQUIRY_EMAIL}`"
         method="POST"
         accept-charset="UTF-8"
@@ -163,13 +165,13 @@ const onSubmit = (event: Event) => {
         <input type="hidden" name="services" :value="selectedServices.join(', ') || '선택 없음'">
         <input type="hidden" name="message" :value="messageValue">
 
-        <div class="px-0 min-[1800px]:px-7">
-          <p class="text-[22px] font-bold tracking-[-0.55px] text-black">{{ section.formTitle }}</p>
+        <div class="px-0">
+          <p class="text-[24px] font-semibold tracking-[-0.03em] text-lux-black">{{ section.formTitle }}</p>
           <p class="mt-1 text-[14px] font-medium tracking-[-0.35px] text-wb-slate">{{ section.formSubtitle }}</p>
         </div>
 
-        <div v-if="submitState === 'success'" class="mt-10 px-0 text-center min-[1800px]:px-7">
-          <p class="text-[18px] font-bold tracking-[-0.45px] text-wb-primary">문의가 접수되었습니다.</p>
+        <div v-if="submitState === 'success'" class="mt-10 px-0 text-center">
+          <p class="text-[18px] font-semibold tracking-[-0.02em] text-lux-bronze">문의가 접수되었습니다.</p>
           <p class="mt-3 text-[14px] font-medium leading-[1.55] text-wb-slate">
             {{ INQUIRY_EMAIL }}으로 내용이 전달되었습니다.<br>
             평균 1 영업일 이내 담당자가 회신드립니다.
@@ -184,7 +186,7 @@ const onSubmit = (event: Event) => {
         </div>
 
         <template v-else>
-          <div class="relative z-10 mt-8 flex flex-col gap-7 overflow-visible px-0 min-[1800px]:px-7">
+          <div class="relative z-10 mt-8 flex flex-col gap-7 overflow-visible px-0">
             <label class="block text-[14px] font-semibold text-[#363636]">
               {{ section.hospitalName.label }} <span class="text-[#fb2c36]">*</span>
               <input
@@ -193,7 +195,7 @@ const onSubmit = (event: Event) => {
                 name="hospitalName"
                 autocomplete="organization"
                 :placeholder="section.hospitalName.placeholder"
-                class="mt-1.5 w-full rounded-xl border border-[#e5e8eb] px-4 py-3 text-[14px] outline-none placeholder:text-[#363636]/40"
+                class="mt-1.5 w-full rounded-[2px] border border-lux-black/15 bg-white focus:border-lux-black px-4 py-3 text-[14px] outline-none placeholder:text-[#363636]/40"
               >
             </label>
 
@@ -205,7 +207,7 @@ const onSubmit = (event: Event) => {
                 name="applicantName"
                 autocomplete="name"
                 :placeholder="section.name.placeholder"
-                class="mt-1.5 w-full rounded-xl border border-[#e5e8eb] px-4 py-3.5 text-[14px] outline-none placeholder:text-[#363636]/40"
+                class="mt-1.5 w-full rounded-[2px] border border-lux-black/15 bg-white focus:border-lux-black px-4 py-3.5 text-[14px] outline-none placeholder:text-[#363636]/40"
               >
             </label>
 
@@ -217,7 +219,7 @@ const onSubmit = (event: Event) => {
                 name="phone"
                 autocomplete="tel"
                 :placeholder="section.phone.placeholder"
-                class="mt-1.5 w-full rounded-xl border border-[#e5e8eb] px-4 py-3.5 text-[14px] outline-none placeholder:text-[#363636]/40"
+                class="mt-1.5 w-full rounded-[2px] border border-lux-black/15 bg-white focus:border-lux-black px-4 py-3.5 text-[14px] outline-none placeholder:text-[#363636]/40"
               >
             </label>
 
@@ -230,7 +232,7 @@ const onSubmit = (event: Event) => {
                   <label
                     v-for="service in section.services"
                     :key="service"
-                    class="flex items-center gap-3 rounded-xl border border-[#e5e8eb] px-4 py-3"
+                    class="flex items-center gap-3 rounded-[2px] border border-lux-black/15 bg-white focus:border-lux-black px-4 py-3"
                   >
                     <input v-model="selectedServices" type="checkbox" :value="service" class="size-5 rounded border-2 border-[#d1d6db]">
                     <span class="text-[14px] text-[#363636]">{{ service }}</span>
@@ -247,7 +249,7 @@ const onSubmit = (event: Event) => {
               <div class="relative mt-1.5" :class="sourceOpen ? 'z-40' : ''">
                 <button
                   type="button"
-                  class="flex h-[46px] w-full items-center justify-between rounded-xl border border-[#e5e8eb] bg-white px-4 py-3 text-left text-[14px] leading-5"
+                  class="flex h-[46px] w-full items-center justify-between rounded-[2px] border border-lux-black/15 bg-white focus:border-lux-black px-4 py-3 text-left text-[14px] leading-5"
                   :class="source ? 'text-[#363636]' : 'text-[rgba(54,54,54,0.4)]'"
                   :aria-expanded="sourceOpen"
                   aria-haspopup="listbox"
@@ -264,7 +266,7 @@ const onSubmit = (event: Event) => {
                 <ul
                   v-if="sourceOpen"
                   role="listbox"
-                  class="absolute inset-x-0 top-full z-40 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-[#e5e8eb] bg-white py-1 shadow-[0_16px_32px_rgba(0,0,0,0.16)]"
+                  class="absolute inset-x-0 top-full z-40 mt-1 max-h-60 w-full overflow-auto rounded-[2px] border border-lux-black/15 bg-white focus:border-lux-black py-1 shadow-[0_16px_32px_rgba(0,0,0,0.16)]"
                 >
                   <li
                     v-for="option in section.source.options"
@@ -281,21 +283,21 @@ const onSubmit = (event: Event) => {
             </div>
           </div>
 
-          <p v-if="fieldError || submitState === 'error'" class="mt-6 px-0 text-[14px] font-medium leading-[1.5] text-[#fb2c36] min-[1800px]:px-7">
+          <p v-if="fieldError || submitState === 'error'" class="mt-6 px-0 text-[14px] font-medium leading-[1.5] text-[#fb2c36]">
             {{ errorMessage || fieldError }}
             <a
               v-if="submitState === 'error' && !fieldError"
               :href="mailtoHref"
-              class="mt-2 block font-semibold text-wb-primary underline-offset-2 hover:underline"
+              class="mt-2 block font-semibold text-lux-bronze underline-offset-2 hover:underline"
             >
               이메일 앱으로 보내기
             </a>
           </p>
 
-          <div class="relative z-0 mt-8 px-0 min-[1800px]:px-7">
+          <div class="relative z-0 mt-8 px-0">
             <button
               type="submit"
-              class="relative z-0 w-full cursor-pointer rounded-full bg-wb-primary py-4 text-[18px] font-semibold leading-[18px] text-white transition-transform active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
+              class="relative z-0 w-full cursor-pointer rounded-full bg-lux-black py-[18px] text-[16px] font-medium leading-[18px] tracking-[0.04em] text-lux-ivory transition-[transform,background-color] duration-300 hover:bg-lux-bronze active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
               :disabled="submitting"
             >
               {{ submitting ? '보내는 중...' : section.submitLabel }}

@@ -4,7 +4,7 @@ const asset = (name: string) => `/images/home-figma/${name}`;
 
 export const homeMock: HomeContent = {
   navbar: {
-    logoSrc: asset('header-mark.svg'),
+    logoSrc: '/images/brand/wb-logo-light.png',
     wordmark: 'WORLD BEST',
     tagline: '병의원 올인원 마케팅',
     navItems: [
@@ -15,10 +15,18 @@ export const homeMock: HomeContent = {
     ctaHref: '#contact',
   },
   hero: {
-    brandLines: ['WORLD BEST', 'MARKETING', 'Agency'],
-    animationLines: ['병·의원에 필요한', '모든 마케팅을 하나로', '병·의원 전문 올인원 마케팅 월드베스트'],
-    animationEmphasis: '모든 마케팅을 하나로',
-    servicesHeading: '업무의 효율이 달라지는 올인원 서비스',
+    eyebrow: '병의원에 필요한 모든 영역, 올인원 마케팅 실행사',
+    titleLines: ['병원에 필요한 모든 마케팅,', '월드베스트 한 곳에서.'],
+    titleEmphasis: '월드베스트',
+    description:
+      '네이버 플레이스·블로그·SNS·유튜브·홈페이지부터 AI 검색(GEO·AEO)까지.\n여러 업체에 나눠 맡기던 마케팅을 하나의 팀이 기획하고 직접 실행합니다.',
+    primaryCta: { label: '무료 상담 신청', href: '#contact' },
+    secondaryCta: { label: '마케팅 서비스 보기', href: '/products' },
+    badges: [
+      { value: '9개', label: '마케팅 채널 통합 운영' },
+      { value: '1개월', label: '단위 부담 없는 계약' },
+      { value: '1영업일', label: '이내 담당자 회신' },
+    ],
   },
   marquee: [
     { lines: ['GEO · AEO', '최적화'], icons: [asset('marquee/geo-icon.png'), asset('marquee/aeo-icon.png')] },
@@ -31,9 +39,78 @@ export const homeMock: HomeContent = {
     { lines: ['메디컬플랫폼', '입점 · 관리'], icons: [asset('marquee/medical-1.png'), asset('marquee/medical-2.png'), asset('marquee/medical-3.png')] },
     { lines: ['온 · 오프라인', '디자인'], icons: [asset('marquee/ad.png')] },
   ],
+  services: {
+    eyebrow: 'ALL-IN-ONE SERVICE',
+    title: '병원 마케팅에 필요한 9가지 영역,\n빠짐없이 한 팀이 맡습니다',
+    description: '채널마다 업체를 따로 찾을 필요 없이, 병원 상황에 맞는 조합으로 설계하고 운영합니다.',
+    moreLabel: '서비스 자세히 보기',
+    moreHref: '/products',
+    items: [
+      {
+        title: 'GEO · AEO 최적화',
+        description: 'ChatGPT·Gemini 등 AI 검색이 참고할 수 있도록 병원 정보를 구조화합니다.',
+        tags: ['AI 검색 대응', '정보 구조화'],
+        iconSrc: asset('marquee/geo-icon.png'),
+      },
+      {
+        title: '네이버 플레이스',
+        description: '지역 검색에서 먼저 보이도록 병원 정보·리뷰·키워드를 관리합니다.',
+        tags: ['플레이스 SEO', '리뷰 관리'],
+        iconSrc: asset('marquee/place.png'),
+      },
+      {
+        title: '브랜딩 블로그',
+        description: '환자가 실제로 궁금해하는 주제로 병원의 전문성을 콘텐츠로 쌓습니다.',
+        tags: ['키워드 분석', '원고 작성'],
+        iconSrc: asset('marquee/blog.png'),
+      },
+      {
+        title: 'SNS 운영',
+        description: '의료진·공간·일상까지 병원만의 분위기를 보여주는 콘텐츠를 운영합니다.',
+        tags: ['피드 디자인', '릴스·메타 광고'],
+        iconSrc: asset('marquee/sns.png'),
+      },
+      {
+        title: '유튜브 제작',
+        description: '주제 선정부터 방문 촬영, 편집, 업로드, 채널 관리까지 진행합니다.',
+        tags: ['방문 촬영', '채널 운영'],
+        iconSrc: asset('marquee/youtube.png'),
+      },
+      {
+        title: '프리미엄 홈페이지',
+        description: '상담·예약으로 이어지는 맞춤 홈페이지와 관리자 페이지를 제작합니다.',
+        tags: ['맞춤 디자인', 'CRM 연동'],
+        iconSrc: asset('marquee/homepage.png'),
+      },
+      {
+        title: '메디컬 플랫폼',
+        description: '진료 특성에 맞는 플랫폼 입점부터 이벤트·상세페이지까지 관리합니다.',
+        tags: ['플랫폼 입점', '이벤트 등록'],
+        iconSrc: asset('marquee/medical-1.png'),
+      },
+      {
+        title: '온·오프라인 디자인',
+        description: '광고 소재부터 배너·리플렛·옥외광고까지 하나의 브랜드로 제작합니다.',
+        tags: ['광고 디자인', '인쇄물'],
+        iconSrc: asset('marquee/ad.png'),
+      },
+      {
+        title: '맞춤 소프트웨어',
+        description: '재고·직원 스케줄 등 병원 업무에 맞춘 관리 기능을 직접 개발합니다.',
+        tags: ['재고 관리', '기능 개발'],
+        iconSrc: asset('marquee/software.png'),
+        iconContain: true,
+      },
+    ],
+  },
+  aboutIntro: {
+    eyebrow: 'WHY WORLD BEST',
+    title: '맡기고 끝나는 대행사가 아니라,\n함께 운영하는 파트너',
+    description: '여러 업체를 관리하느라 쓰던 시간과 비용을, 병원의 성장에 다시 씁니다.',
+  },
   about: [
     {
-      title: '시간은아끼고',
+      title: '시간은 아끼고',
       lines: ['업체마다 반복해서 설명하고', '요청사항을 전달할 필요 없이', '한 곳에서 빠르게', '소통해보세요.'],
       emphasis: ['한 곳에서 빠르게'],
       tone: 'teal',
@@ -57,6 +134,22 @@ export const homeMock: HomeContent = {
       tone: 'black',
     },
   ],
+  aiSearch: {
+    eyebrow: 'AI SEARCH · GEO · AEO',
+    titleLines: ['이제 환자는', 'AI에게 병원을 묻습니다'],
+    description:
+      'AI는 홈페이지·블로그·플레이스에 쌓인 병원 정보를 근거로 답합니다.\n흩어진 정보를 정리해 AI 답변에서도 우리 병원이 참고되도록 준비합니다.',
+    points: [
+      { title: '정보 구조화', description: '진료과목·위치·진료시간 등 핵심 정보를 AI가 읽기 쉬운 구조로 정리합니다.' },
+      { title: '질문형 콘텐츠', description: '환자가 실제로 묻는 질문에 답하는 블로그·FAQ 콘텐츠를 설계합니다.' },
+      { title: '채널 일관성', description: '홈페이지·플레이스·블로그의 정보를 하나의 메시지로 맞춥니다.' },
+    ],
+    question: '일산에 야간 진료하는 피부과 추천해줘',
+    answer: '공식 홈페이지와 블로그, 네이버 플레이스에 정리된 진료시간·진료과목 정보를 바탕으로 조건에 맞는 병원을 안내해 드릴게요.',
+    sources: ['공식 홈페이지', '네이버 플레이스', '병원 블로그'],
+    ctaLabel: 'GEO · AEO 서비스 보기',
+    ctaHref: '/products',
+  },
   pain: {
     titleLines: ['수정 한 번 요청할 때마다', '추가 비용부터 걱정하고 계신가요?'],
     body: '배너 문구 하나, 디자인 수정 하나, 콘텐츠 방향 변경 하나에도\n추가 견적을 고민하고 확인해야 한다면 마케팅은 점점 느려질 수밖에 없습니다.',
@@ -180,9 +273,12 @@ export const homeMock: HomeContent = {
     ],
   },
   ctaBanner: {
-    titleLines: ['기획부터 실행까지,', '올인원 마케팅이 더 궁금하다면?'],
-    buttonLabel: '마케팅 서비스 보러가기 →',
-    href: '/products',
+    titleLines: ['우리 병원에 맞는 마케팅,', '지금 무료로 진단받아 보세요'],
+    description: '병원 상황과 경쟁 환경을 살펴보고, 꼭 필요한 채널부터 제안해 드립니다.',
+    buttonLabel: '무료 상담 신청',
+    href: '#contact',
+    phoneLabel: '010-4492-3816',
+    phoneHref: 'tel:010-4492-3816',
   },
   floatDock: {
     items: [
@@ -206,7 +302,7 @@ export const homeMock: HomeContent = {
     ],
   },
   footer: {
-    logoSrc: asset('footer/logo.svg'),
+    logoSrc: '/images/brand/wb-logo-light.png',
     brandName: 'WORLDBEST',
     brandSub: 'Marketing Agency',
     slogan: '병원 성장을 함께 만드는 올인원 마케팅 파트너',

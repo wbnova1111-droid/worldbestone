@@ -27,6 +27,19 @@ export interface HomeAboutCard {
   tone: 'black' | 'teal';
 }
 
+export interface HomeServiceItem {
+  title: string;
+  description: string;
+  tags: string[];
+  iconSrc: string;
+  iconContain?: boolean;
+}
+
+export interface HomeHeroBadge {
+  value: string;
+  label: string;
+}
+
 export interface HomePainPoint {
   title: string;
   description: string;
@@ -66,13 +79,40 @@ export interface HomeContent {
     ctaHref: string;
   };
   hero: {
-    brandLines: string[];
-    animationLines: string[];
-    animationEmphasis: string;
-    servicesHeading: string;
+    eyebrow: string;
+    titleLines: string[];
+    titleEmphasis: string;
+    description: string;
+    primaryCta: CtaLink;
+    secondaryCta: CtaLink;
+    badges: HomeHeroBadge[];
   };
   marquee: HomeMarqueeItem[];
+  services: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    items: HomeServiceItem[];
+    moreLabel: string;
+    moreHref: string;
+  };
+  aboutIntro: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
   about: HomeAboutCard[];
+  aiSearch: {
+    eyebrow: string;
+    titleLines: string[];
+    description: string;
+    points: ReasonItem[];
+    question: string;
+    answer: string;
+    sources: string[];
+    ctaLabel: string;
+    ctaHref: string;
+  };
   pain: {
     titleLines: string[];
     body: string;
@@ -108,8 +148,11 @@ export interface HomeContent {
   };
   ctaBanner: {
     titleLines: string[];
+    description?: string;
     buttonLabel: string;
     href: string;
+    phoneLabel?: string;
+    phoneHref?: string;
   };
   floatDock: {
     items: { label: string; href: string; iconSrc: string; external?: boolean }[];

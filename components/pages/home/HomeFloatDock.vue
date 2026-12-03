@@ -6,6 +6,7 @@ defineProps<{
 }>();
 
 const hidden = ref(false);
+const overHero = ref(false);
 
 const mobileLabel = (label: string) => {
   if (label.includes('전화')) return '전화 상담';
@@ -17,6 +18,7 @@ const mobileLabel = (label: string) => {
 onMounted(() => {
   const contact = document.getElementById('contact');
   const footer = document.getElementById('home-footer');
+  const hero = document.getElementById('home-hero');
   const seen = { contact: false, footer: false };
   const sync = () => {
     hidden.value = seen.contact || seen.footer;
@@ -30,8 +32,14 @@ onMounted(() => {
     sync();
   }, { threshold: 0, rootMargin: '80px 0px 80px 0px' });
 
+  const heroIo = new IntersectionObserver(([entry]) => {
+    overHero.value = !!entry?.isIntersecting;
+  }, { threshold: 0, rootMargin: '0px 0px -60% 0px' });
+
   if (contact) io.observe(contact);
   if (footer) io.observe(footer);
+  if (hero) heroIo.observe(hero);
+  onUnmounted(() => heroIo.disconnect());
 
   onUnmounted(() => io.disconnect());
 });
@@ -44,7 +52,7 @@ onMounted(() => {
   >
     <div
       class="flex flex-col gap-[18px] pr-4 transition-transform duration-300 ease-out will-change-transform lg:pr-6"
-      :class="hidden ? 'pointer-events-none translate-x-full' : 'pointer-events-auto translate-x-0'"
+      :class="hidden || overHero ? 'pointer-events-none translate-x-full' : 'pointer-events-auto translate-x-0'"
     >
       <a
         v-for="item in items"
@@ -52,10 +60,10 @@ onMounted(() => {
         :href="item.href"
         :target="item.external ? '_blank' : undefined"
         :rel="item.external ? 'noopener noreferrer' : undefined"
-        class="flex size-[86px] flex-col items-center justify-center gap-1.5 rounded-[17px] bg-white px-1.5 text-center shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-transform hover:-translate-x-1 lg:size-[98px]"
+        class="flex size-[80px] flex-col items-center justify-center gap-2 rounded-[4px] border border-white/10 bg-lux-black/90 px-1.5 text-center shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur transition-all duration-300 hover:-translate-x-1 hover:border-lux-gold/60 min-[1600px]:size-[90px]"
       >
-        <img :src="item.iconSrc" alt="" class="h-8 w-8 object-contain lg:h-9 lg:w-9">
-        <span class="text-[11px] font-semibold leading-[1.25] tracking-[-0.2px] text-[#171717] lg:text-[12px]">
+        <img :src="item.iconSrc" alt="" class="h-7 w-7 object-contain brightness-0 invert opacity-90">
+        <span class="text-[11px] leading-[1.25] tracking-[0.02em] text-lux-ivory/85">
           {{ item.label }}
         </span>
       </a>
@@ -68,7 +76,7 @@ onMounted(() => {
     :style="{ bottom: 'max(12px, env(safe-area-inset-bottom))' }"
     aria-label="빠른 상담"
   >
-    <div class="flex items-center rounded-[20px] border border-black/5 bg-white/95 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-md">
+    <div class="flex items-center rounded-full border border-white/10 bg-lux-black/90 py-2 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.5)] backdrop-blur-md">
       <a
         v-for="item in items"
         :key="`m-${item.label}`"
@@ -77,8 +85,8 @@ onMounted(() => {
         :rel="item.external ? 'noopener noreferrer' : undefined"
         class="flex w-1/3 min-w-0 flex-col items-center gap-1 px-1 py-1"
       >
-        <img :src="item.iconSrc" alt="" class="size-6 object-contain">
-        <span class="text-center text-[10px] font-semibold leading-[1.2] tracking-[-0.2px] text-[#171717]">
+        <img :src="item.iconSrc" alt="" class="size-5 object-contain brightness-0 invert opacity-90">
+        <span class="text-center text-[10px] leading-[1.2] tracking-[0.02em] text-lux-ivory/85">
           {{ mobileLabel(item.label) }}
         </span>
       </a>
