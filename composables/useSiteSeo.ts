@@ -5,7 +5,7 @@ export const SITE = {
   email: 'wbnova@naver.com',
   phone: '010-4492-3816',
   address: '경기도 고양시 일산동구 호수로 646-30',
-  kakao: 'https://open.kakao.com/o/sqLSGEoi',
+  kakao: 'https://pf.kakao.com/_xaLNJX',
   instagram: 'https://www.instagram.com/worldbest_marketingagency/',
   ogImage: '/images/footer-banner-source.png',
   keywords: [

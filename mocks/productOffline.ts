@@ -1,4 +1,4 @@
-const consultationUrl = 'https://open.kakao.com/o/sqLSGEoi';
+const consultationUrl = 'https://pf.kakao.com/_xaLNJX';
 
 const pillGradient = 'linear-gradient(172deg, #00bba7 0%, #009689 100%)';
 

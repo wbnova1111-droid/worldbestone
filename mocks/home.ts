@@ -288,8 +288,8 @@ export const homeMock: HomeContent = {
         iconSrc: asset('float/phone.png'),
       },
       {
-        label: '1:1 카톡 문의',
-        href: 'https://open.kakao.com/o/sqLSGEoi',
+        label: '카카오채널 문의',
+        href: 'https://pf.kakao.com/_xaLNJX',
         iconSrc: asset('float/kakao.png'),
         external: true,
       },

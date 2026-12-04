@@ -1,4 +1,4 @@
-const consultationUrl = 'https://open.kakao.com/o/sqLSGEoi';
+const consultationUrl = 'https://pf.kakao.com/_xaLNJX';
 
 export const productYoutubeMock = {
   hero: {

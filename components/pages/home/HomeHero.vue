@@ -42,7 +42,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="home-hero" class="lux-grain relative isolate overflow-hidden bg-lux-black text-lux-ivory">
+  <section id="home-hero" data-dock-hero class="lux-grain relative isolate overflow-hidden bg-lux-black text-lux-ivory">
     <div class="pointer-events-none absolute inset-0 -z-10">
       <div class="lux-lines absolute inset-0" />
       <div class="lux-glow absolute right-[-10%] top-[-20%] size-[720px] rounded-full bg-[radial-gradient(circle,rgba(194,168,120,0.22),transparent_62%)]" />

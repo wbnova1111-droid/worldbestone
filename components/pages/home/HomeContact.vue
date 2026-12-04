@@ -130,8 +130,8 @@ const onSubmit = (event: Event) => {
           <li class="flex items-center gap-5 border-b border-white/10 py-5">
             <span class="w-8 border-b border-lux-gold/60 pb-0.5 text-center font-serif text-[18px] text-lux-gold">K</span>
             <div>
-              <p class="text-[12px] tracking-[0.06em] text-lux-stone">카카오톡 1:1 문의</p>
-              <a href="https://open.kakao.com/o/sqLSGEoi" target="_blank" rel="noopener noreferrer" class="mt-0.5 block text-[17px] tracking-[0.01em] text-lux-ivory transition-colors hover:text-lux-gold">오픈채팅 바로가기</a>
+              <p class="text-[12px] tracking-[0.06em] text-lux-stone">카카오톡 채널 문의</p>
+              <a href="https://pf.kakao.com/_xaLNJX" target="_blank" rel="noopener noreferrer" class="mt-0.5 block text-[17px] tracking-[0.01em] text-lux-ivory transition-colors hover:text-lux-gold">공식 카카오채널 바로가기</a>
             </div>
           </li>
           <li class="flex items-center gap-5 border-b border-white/10 py-5">

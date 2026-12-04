@@ -18,7 +18,7 @@ const mobileLabel = (label: string) => {
 onMounted(() => {
   const contact = document.getElementById('contact');
   const footer = document.getElementById('home-footer');
-  const hero = document.getElementById('home-hero');
+  const hero = document.querySelector('[data-dock-hero]');
   const seen = { contact: false, footer: false };
   const sync = () => {
     hidden.value = seen.contact || seen.footer;
